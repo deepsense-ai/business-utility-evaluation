@@ -258,7 +258,7 @@ BU Eval uses [Harbor](https://github.com/harbor-framework/harbor) as the framewo
 - [`uv`](https://docs.astral.sh/uv/) installed system-wide
 - GNU Make
 - Docker
-- API keys for the model providers you want to evaluate
+- API keys for the model providers you want to evaluate, or a LiteLLM proxy URL and virtual key
 
 ### Quick start
 
@@ -292,6 +292,40 @@ To open the results viewer, run `make ui` then click the link to local server th
 <img alt="Harbor ui screenshot" src="harbor/harbor-ui-screenshot.png" width="800"/>
 </div>
 
+### Through a LiteLLM proxy
+
+Set the URL and virtual key for your LiteLLM proxy in `harbor/.env`. Use a URL
+reachable from the Harbor trial containers.
+
+```dotenv
+LITELLM_PROXY_URL=https://litellm.example.com
+LITELLM_API_KEY=sk-...
+```
+
+Add `LITELLM=1` to `make run`, `make run-benchmark`, or
+`make run-benchmark-all-tasks`.
+
+```bash
+make run TASK=sales_representatives LITELLM=1 AGENT=codex MODEL=openai/gpt-5.5
+make run-benchmark TASK=sales_representatives LITELLM=1
+```
+
+The proxy benchmark uses
+[`harbor/model-benchmark-litellm.yaml`](./harbor/model-benchmark-litellm.yaml).
+It includes `litellm/mai-thinking-1` through OpenCode's OpenAI-compatible provider.
+OpenCode uses the same proxy URL and virtual key configured above.
+The DeepSeek and Qwen entries are available in the direct benchmark.
+Check your proxy's `/v1/models` endpoint for the aliases it exposes. The Claude
+Code entries use aliases such as `claude-opus-4-8`. Codex and Gemini CLI use
+Harbor's `provider/model` format. Set `BENCHMARK_CONFIG` to use a custom model list.
+
+### Qwen through Alibaba Model Studio
+
+The direct benchmark includes `dashscope/qwen4-max` with OpenCode and the
+`xhigh` reasoning variant. Set `DASHSCOPE_API_KEY` and
+`DASHSCOPE_BASE_URL` to your Alibaba Model Studio workspace credentials and
+OpenAI-compatible endpoint in `harbor/.env`.
+
 ---
 
 ## Make commands
@@ -302,7 +336,7 @@ To open the results viewer, run `make ui` then click the link to local server th
 | `make env TASK=sales_representatives`                                     | Opens an interactive Docker environment for a problem. |
 | `make test TASK=sales_representatives`                                    | Runs the problem with the oracle agent using one attempt and executes the reference solution. |
 | `make run TASK=sales_representatives MODEL=openai/gpt-5.5 AGENT=opencode` | Runs one model and agent on one problem using one attempt, then appends a report to `results.csv`. |
-| `make run-benchmark TASK=sales_representatives`                           | Runs every model entry from `harbor/model-benchmark.yaml` on one problem. |
+| `make run-benchmark TASK=sales_representatives`                           | Runs every model entry from the selected benchmark config on one problem. |
 | `make run-benchmark-all-tasks`                                            | Runs the benchmark configuration across all valid problems in `tasks/`. |
 | `make ui`                                                                 | Opens the Harbor results viewer for `results/`. |
 

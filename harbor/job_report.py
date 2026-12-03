@@ -80,7 +80,7 @@ def _format_config_header(config: JobConfig) -> str:
         if model := agent.get("model_name"):
             parts.append(f"model={model}")
         kwargs = agent.get("kwargs") or {}
-        if effort := kwargs.get("reasoning_effort"):
+        if effort := kwargs.get("reasoning_effort") or kwargs.get("variant"):
             parts.append(f"reasoning_effort={effort}")
         lines.append(f"  Agent:  {' | '.join(parts)}")
 
@@ -94,6 +94,7 @@ def _extract_config_agent_metadata(agent: dict) -> tuple[str, str, str]:
     agent_name = str(agent.get("name") or "")
     reasoning_effort = str(
         kwargs.get("reasoning_effort")
+        or kwargs.get("variant")
         or agent.get("reasoning_effort")
         or "default"
     )
