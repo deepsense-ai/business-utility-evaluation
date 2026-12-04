@@ -1,0 +1,168 @@
+{
+    "id": "f92bc392-9c43-4501-b349-d558b11f80be",
+    "task_name": "deepsense.ai/sales_representatives",
+    "trial_name": "sales_representatives__aKtkZUX",
+    "trial_uri": "file:///home/jakubfilarecki/PycharmProjects/Benchmarks/business-utility-evaluation/results/benchmark-sales_representatives-20261203-140252/sales_representatives__aKtkZUX",
+    "task_id": {
+        "path": "tasks/sales_representatives"
+    },
+    "source": null,
+    "task_checksum": "ab9deea9bbdaf52c116cdbc19bdc3b6c06ff7936ec8185e93da2dab63ccdbed3",
+    "config": {
+        "task": {
+            "path": "tasks/sales_representatives",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "sales_representatives__aKtkZUX",
+        "trials_dir": "results/benchmark-sales_representatives-20261203-140252",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode",
+            "import_path": null,
+            "model_name": "dashscope/qwen4-max",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.19.0",
+                "variant": "xhigh",
+                "opencode_config": {
+                    "snapshot": false,
+                    "provider": {
+                        "dashscope": {
+                            "npm": "@ai-sdk/openai-compatible",
+                            "name": "Alibaba Model Studio",
+                            "options": {
+                                "baseURL": "{env:DASHSCOPE_BASE_URL}",
+                                "apiKey": "{env:DASHSCOPE_API_KEY}"
+                            },
+                            "models": {
+                                "qwen4-max": {
+                                    "cost": {
+                                        "input": 1.5,
+                                        "output": 4.5,
+                                        "cache_read": 0.075
+                                    },
+                                    "variants": {
+                                        "low": {
+                                            "reasoningEffort": "low"
+                                        },
+                                        "medium": {
+                                            "reasoningEffort": "medium"
+                                        },
+                                        "high": {
+                                            "reasoningEffort": "high"
+                                        },
+                                        "xhigh": {
+                                            "reasoningEffort": "xhigh"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "env": {
+                "DASHSCOPE_BASE_URL": "${DASHSCOPE_BASE_URL}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f490d1c0-838d-4967-a5d7-e193680c0685",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode",
+        "version": "1.19.0",
+        "model_info": {
+            "name": "qwen4-max",
+            "provider": "dashscope"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 3066374,
+        "n_cache_tokens": 2934528,
+        "n_output_tokens": 11576,
+        "cost_usd": 0.6464000999999999,
+        "model_usage": {
+            "dashscope/qwen4-max": {
+                "n_input_tokens": 3066374,
+                "n_cache_tokens": 2934528,
+                "n_output_tokens": 11576,
+                "cost_usd": 0.6464000999999999
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-03T13:02:54.201218Z",
+    "finished_at": "2026-12-03T13:21:26.695557Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T13:02:54.306080Z",
+        "finished_at": "2026-12-03T13:02:56.894411Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T13:02:56.894434Z",
+        "finished_at": "2026-12-03T13:06:08.540498Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T13:06:08.540682Z",
+        "finished_at": "2026-12-03T13:21:07.752924Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T13:21:08.206198Z",
+        "finished_at": "2026-12-03T13:21:08.487200Z"
+    },
+    "step_results": null
+}

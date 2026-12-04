@@ -1,4 +1,5 @@
 model,score
+qwen4-max,0.66
 claude-fable-5,0.63
 gpt-5.6-sol,0.51
 claude-opus-4-8,0.42

@@ -1,0 +1,168 @@
+{
+    "id": "5159eadb-6a31-41f4-a462-03830a2be22a",
+    "task_name": "deepsense.ai/supply_chain",
+    "trial_name": "supply_chain__TFEiwNw",
+    "trial_uri": "file:///home/jakubfilarecki/PycharmProjects/Benchmarks/business-utility-evaluation/results/benchmark-supply_chain-20261203-172837/supply_chain__TFEiwNw",
+    "task_id": {
+        "path": "tasks/supply_chain"
+    },
+    "source": null,
+    "task_checksum": "b20f2151d251ef9071bcfe38dd6e910f91205b6fd54cab7ef58404f222f4e50c",
+    "config": {
+        "task": {
+            "path": "tasks/supply_chain",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "supply_chain__TFEiwNw",
+        "trials_dir": "results/benchmark-supply_chain-20261203-172837",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode",
+            "import_path": null,
+            "model_name": "dashscope/qwen4-max",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.19.0",
+                "variant": "xhigh",
+                "opencode_config": {
+                    "snapshot": false,
+                    "provider": {
+                        "dashscope": {
+                            "npm": "@ai-sdk/openai-compatible",
+                            "name": "Alibaba Model Studio",
+                            "options": {
+                                "baseURL": "{env:DASHSCOPE_BASE_URL}",
+                                "apiKey": "{env:DASHSCOPE_API_KEY}"
+                            },
+                            "models": {
+                                "qwen4-max": {
+                                    "cost": {
+                                        "input": 1.5,
+                                        "output": 4.5,
+                                        "cache_read": 0.075
+                                    },
+                                    "variants": {
+                                        "low": {
+                                            "reasoningEffort": "low"
+                                        },
+                                        "medium": {
+                                            "reasoningEffort": "medium"
+                                        },
+                                        "high": {
+                                            "reasoningEffort": "high"
+                                        },
+                                        "xhigh": {
+                                            "reasoningEffort": "xhigh"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "env": {
+                "DASHSCOPE_BASE_URL": "${DASHSCOPE_BASE_URL}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "6aafdcd0-2c85-4233-ac4e-81d65ff73e29",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode",
+        "version": "1.19.0",
+        "model_info": {
+            "name": "qwen4-max",
+            "provider": "dashscope"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 8488785,
+        "n_cache_tokens": 8254976,
+        "n_output_tokens": 24620,
+        "cost_usd": 1.5807387000000002,
+        "model_usage": {
+            "dashscope/qwen4-max": {
+                "n_input_tokens": 8488785,
+                "n_cache_tokens": 8254976,
+                "n_output_tokens": 24620,
+                "cost_usd": 1.5807387000000002
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.5720720720720721
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-03T16:28:38.060597Z",
+    "finished_at": "2026-12-03T17:11:05.270978Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T16:28:38.095236Z",
+        "finished_at": "2026-12-03T16:28:39.649599Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T16:28:39.649645Z",
+        "finished_at": "2026-12-03T16:30:20.043354Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T16:30:20.043569Z",
+        "finished_at": "2026-12-03T17:10:47.655853Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T17:10:48.047444Z",
+        "finished_at": "2026-12-03T17:10:48.283597Z"
+    },
+    "step_results": null
+}

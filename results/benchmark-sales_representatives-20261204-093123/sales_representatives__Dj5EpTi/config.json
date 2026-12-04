@@ -1,0 +1,55 @@
+{
+    "task": {
+        "path": "tasks/sales_representatives"
+    },
+    "trial_name": "sales_representatives__Dj5EpTi",
+    "trials_dir": "results/benchmark-sales_representatives-20261204-093123",
+    "agent": {
+        "name": "opencode",
+        "model_name": "dashscope/qwen4-max",
+        "kwargs": {
+            "version": "1.19.0",
+            "variant": "xhigh",
+            "opencode_config": {
+                "snapshot": false,
+                "provider": {
+                    "dashscope": {
+                        "npm": "@ai-sdk/openai-compatible",
+                        "name": "Alibaba Model Studio",
+                        "options": {
+                            "baseURL": "{env:DASHSCOPE_BASE_URL}",
+                            "apiKey": "{env:DASHSCOPE_API_KEY}"
+                        },
+                        "models": {
+                            "qwen4-max": {
+                                "cost": {
+                                    "input": 1.5,
+                                    "output": 4.5,
+                                    "cache_read": 0.075
+                                },
+                                "variants": {
+                                    "low": {
+                                        "reasoningEffort": "low"
+                                    },
+                                    "medium": {
+                                        "reasoningEffort": "medium"
+                                    },
+                                    "high": {
+                                        "reasoningEffort": "high"
+                                    },
+                                    "xhigh": {
+                                        "reasoningEffort": "xhigh"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "env": {
+            "DASHSCOPE_BASE_URL": "${DASHSCOPE_BASE_URL}"
+        }
+    },
+    "job_id": "7db37d9e-ab6f-4a6a-86ab-932d46d3614c"
+}
